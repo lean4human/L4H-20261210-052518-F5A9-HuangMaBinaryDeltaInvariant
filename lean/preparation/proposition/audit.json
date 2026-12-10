@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The conjecture starts at n = 1, exactly as in the paragraph after Definition 1.3. Weight 1 and weights with common factors are admitted.",
+      "clause": "size-and-positive-weights",
+      "conclusion": "Once the positivity premises hold, the bound is asserted for the entire family defined by that particular order and weight vector.",
+      "definitions": "A function Fin n → ℕ encodes the ordered diagonal entries of D, with the source indexing recovered by shifting every Fin index by one.",
+      "dependencies": "This correspondence uses the natural-number representation of positive integers and the finite ordered index type Fin n.",
+      "hypotheses": "The two Lean premises 0 < n and ∀ i, 0 < d i implement positive size and individually positive integer weights.",
+      "nonvacuity": "There are admissible parameter choices in every positive size, for instance the tuple with every weight equal to one.",
+      "quantifiers": "The outer binders choose an arbitrary matrix order n and a full weight vector d before any residue or matrix quantifier.",
+      "scope_and_credit": "The positive-order wording comes from Huang and Ma on page 2 and fixes the order parameter in the same conjecture as Remark 2.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking i = j gives 2 dᵢ bᵢᵢ = 0. Positivity forces bᵢᵢ = 0, consistent with the skew-symmetric product DB.",
+      "clause": "integer-matrices-with-fixed-symmetrizer",
+      "conclusion": "The implication restricts the binary bound to matrices for which the given D is a skew-symmetrizer. The same D works throughout this family.",
+      "definitions": "The entry (DB)ᵢⱼ is dᵢ bᵢⱼ, so its equality to minus (DB)ⱼᵢ is the literal definition of skew-symmetry of DB.",
+      "dependencies": "The entrywise identity agrees with the page 1 definition of DB skew-symmetric and the identity in Lemma 2.1 on page 3.",
+      "hypotheses": "The already fixed positive weights are cast from natural numbers into integers for the signed identity required of B.",
+      "nonvacuity": "For every fixed admissible n and d, the zero integer matrix satisfies the weighted relation at each pair of indices.",
+      "quantifiers": "Every integer matrix B is quantified after the pair of residues. The skew relation is required at every pair of indices of that B.",
+      "scope_and_credit": "This is Huang and Ma’s fixed-skew-symmetrizer family, with every positive tuple admitted, including tuples with common factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The i = j branch gives 2 even when bᵢᵢ = 0. A zero off-diagonal factor gives a zero entry, consistent with Int.sign 0 = 0.",
+      "clause": "real-symmetrization",
+      "conclusion": "Reversing distinct indices preserves the chosen sign and the absolute product, so the expression defines the real symmetric matrix in the paper.",
+      "definitions": "The diagonal is 2. Above the diagonal the sign comes from bᵢⱼ and below it from bⱼᵢ, both multiplying the real square root of the absolute product.",
+      "dependencies": "The Lean branches use the order on Fin n, Int.sign, casts to ℝ, real absolute value and Real.sqrt, matching the operations on page 2.",
+      "hypotheses": "The absolute value makes the radicand nonnegative. The theorem applies this definition under the fixed skew-symmetrizer premise.",
+      "nonvacuity": "At the zero matrix the displayed definition gives 2 times the identity, so every admissible family has a concrete symmetrization.",
+      "quantifiers": "For every integer matrix B, the definition assigns one real entry to each ordered index pair. The conjecture uses it on admissible B.",
+      "scope_and_credit": "Huang and Ma define S(B) on page 2 following FWZ16 Definition 2.7.8. Remark 1.5 assigns a different diagonal to its alternative construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero or negative real determinant, when it occurs, is represented by the corresponding integer k. The equality fixes k uniquely.",
+      "clause": "determinant-integrality",
+      "conclusion": "The integer witness is bundled with the residue disjunction for that same matrix so the reduction refers to its actual determinant.",
+      "definitions": "Lean equates the real matrix determinant to the real coercion of the integer witness k, which is the membership assertion det S(B) ∈ ℤ.",
+      "dependencies": "Lemma 1.2 supplies determinant integrality in the source, with its proof in Section 2.1. The frozen target records integrality inside the proposition.",
+      "hypotheses": "The same positivity and entrywise skew-symmetrizer hypotheses give exactly the skew-symmetrizability required by Lemma 1.2.",
+      "nonvacuity": "For the zero admissible matrix S(B) is 2 times the identity and k = 2ⁿ supplies a concrete witness.",
+      "quantifiers": "For each admissible B, the goal requires a possibly matrix-dependent integer k after the pair of uniform residues has been fixed.",
+      "scope_and_credit": "The determinant integrality statement is Huang and Ma’s Lemma 1.2. The TrureTuring declaration supplies the same witness in the formal solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reduction applies to every integer witness, including zero and negative integers. Coincident residues still define a valid bound.",
+      "clause": "delta-modulo-four",
+      "conclusion": "The two equalities compare the same residue of k with r₁ and r₂. They express membership in the set displayed in the frozen statement.",
+      "definitions": "The coercion from ℤ into ZMod 4 is reduction modulo four, implementing the invariant δ as in the paper’s Definition 1.3.",
+      "dependencies": "The reduction draws on Lemma 1.2 for the integer witness and Definition 1.3 for the modulus four. Lean uses the integer cast into ZMod 4.",
+      "hypotheses": "The real determinant first equals the integer k and then k is reduced, so the residue is computed from the specified symmetrization.",
+      "nonvacuity": "In order one the admissible zero matrix gives integer determinant 2 and hence the residue class 2 in ZMod 4.",
+      "quantifiers": "For every admissible matrix the residue is obtained from its own integer determinant witness after the candidate pair has been selected.",
+      "scope_and_credit": "Huang and Ma’s Definition 1.3 extends the determinant invariant credited to Casals, with the S(B) convention used in this conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The residues may coincide or include an unattained residue. A singleton image, as in size one, satisfies the asserted bound.",
+      "clause": "uniform-two-residue-bound",
+      "conclusion": "The positive direction asserts that one uniform pair covers all admissible matrices, expressed by a disjunction about each determinant witness.",
+      "definitions": "Binary is the bound of at most two distinct elements of ZMod 4 in the family of attained determinant residues.",
+      "dependencies": "The claim uses the page 2 symmetrization, integrality and mod-four definition. The odd-size assertion in Remark 2.7 covers a special case.",
+      "hypotheses": "Every matrix in the quantified family has the same size and the same fixed positive skew-symmetrizer, with arbitrary common factors allowed.",
+      "nonvacuity": "The zero matrix is in every fixed family and gives an attained residue. The single admissible matrix in size one yields the class 2.",
+      "quantifiers": "The quantifier order is ∀ n,d with the positivity premises, then ∃ r₁,r₂, then ∀ admissible B, then ∃ an integer witness for B.",
+      "scope_and_credit": "Huang and Ma state the full conjecture after Definition 1.3 and in Remark 2.7. Casals is credited for the skew-symmetric case and TrureTuring for the full Lean theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "040698ecc3b8d17c961113209216ff819459a88bec1f20f4c7a8372f6eebf086",
+  "repository": "lean4human/L4H-20261210-052518-F5A9-HuangMaBinaryDeltaInvariant",
+  "reviewer_operation": "site-review-8MDQOz5MHY5iAAWbfDErcZ3rENyfcHlaC7JC-DuWPPw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen README and Target with the page 1 definition of a skew-symmetrizer, the page 2 formula for S(B), Lemma 1.2 and Definition 1.3, and both occurrences of the conjecture on pages 2 and 7. The six clauses cover positive fixed parameters, the complete family of admissible integer matrices, the three branches of the real symmetrization, determinant integrality, the reduction modulo four, and a single pair of residues covering that family. The page 1 decision problem about mutation equivalence concerns a separate mathematical claim.",
+  "source_digest": "9eabca6127484f1052d31d23f1e1ae9dcf76ec7401faf2d154d158a69476aa8c",
+  "target_id": "proposition"
+}

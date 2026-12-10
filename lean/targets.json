@@ -24,6 +24,30 @@
           "value": "这个猜想把斜对称矩阵的至多两个余数限制推广到任意固定的正整数权重，从而约束该矩阵族中可能出现的模 $4$ 行列式值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible order is one. The diagonal of B is zero by the skew relation and the diagonal of S(B) is two by definition. A zero product gives a zero off-diagonal entry, common factors in the weights are allowed, and the residues may coincide.",
+        "correspondence": {
+          "conclusion": "For each fixed size and weight tuple there exist two residue classes covering every admissible matrix. An integer witness for its determinant gives the residue in Lean.",
+          "correspondence": "Finite natural indices preserve their order under the shift to the paper’s indices. The diagonal and two ordered off-diagonal branches match the formula. The quantifier order places the pair before B, and the integer cast to ZMod 4 represents δ.",
+          "definitions": "Page 1 defines skew-symmetrizability by DB skew-symmetric. Page 2 defines the real symmetric matrix S(B) and the mod-four reduction of its determinant.",
+          "hypotheses": "The order and every integer weight are positive. The matrix has integer entries and the given weights obey the signed relation at every ordered index pair.",
+          "reviewer": "site-review-8MDQOz5MHY5iAAWbfDErcZ3rENyfcHlaC7JC-DuWPPw",
+          "scope": "The frozen proposition expresses the positive binary conjecture for S(B). The separate mutation-equivalence decision problem cited on page 1 has its own source location.",
+          "source_statement": "The last paragraph of Remark 2.7 on page 7 and the paragraph after Definition 1.3 on page 2 state the same binary conjecture for fixed size and weights. The latter specifies positive size."
+        },
+        "dependencies": "The source correspondence uses the skew-symmetrizer definition on page 1, the symmetrization and Lemma 1.2 on page 2, and Definition 1.3 for the reduction. The frozen Lean target imports Mathlib. The proof draft cites the separately pinned TrureTuring declaration.",
+        "domains": "Order n is a positive natural number, d is a positive natural vector on Fin n, B is an integer matrix and S(B) is a real matrix on those indices. The determinant witness is an integer and the two residues are elements of ZMod 4.",
+        "evidence": {
+          "audit_sha256": "d7a11bf7d6487d4aa5835d13e11e5f35624e812ae9be37fbb44d5df96c2012f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "040698ecc3b8d17c961113209216ff819459a88bec1f20f4c7a8372f6eebf086"
+        },
+        "nonvacuity": "For every positive order and weight vector the zero integer matrix is admissible. Its symmetrization is twice the identity and its determinant is 2ⁿ.",
+        "preparer": "site-publication-86fb9fd44ae728e09f14a3c4f21377dc1e03afc4",
+        "reviewer": "site-review-8MDQOz5MHY5iAAWbfDErcZ3rENyfcHlaC7JC-DuWPPw",
+        "source_sha256": "9eabca6127484f1052d31d23f1e1ae9dcf76ec7401faf2d154d158a69476aa8c",
+        "target_digest": "bc9a0e1d7cdde13d35fc809a3aae6796e486f6075c094522446b859e40cddc0e"
+      },
       "source": {
         "authors": [
           "Min Huang",
@@ -35,7 +59,7 @@
         "revision": "86fb9fd44ae728e09f14a3c4f21377dc1e03afc4",
         "sha256": "9eabca6127484f1052d31d23f1e1ae9dcf76ec7401faf2d154d158a69476aa8c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bc9a0e1d7cdde13d35fc809a3aae6796e486f6075c094522446b859e40cddc0e"
     }
   }
