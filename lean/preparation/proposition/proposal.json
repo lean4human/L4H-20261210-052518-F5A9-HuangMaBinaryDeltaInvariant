@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a positive integer $n$ and positive integers $d_1,\\ldots,d_n$.",
+      "id": "size-and-positive-weights",
+      "lean_fragment": "∀ (n : ℕ) (d : Fin n → ℕ), 0 < n → (∀ i, 0 < d i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The skew-symmetrizer condition is $d_i b_{ij}=-d_j b_{ji}$ for every $i,j$. The weights may have common factors, and the two residues may coincide.",
+      "id": "integer-matrices-with-fixed-symmetrizer",
+      "lean_fragment": "∃ r₁ r₂ : ZMod 4, ∀ B : Matrix (Fin n) (Fin n) ℤ,\n      (∀ i j, (d i : ℤ) * B i j = -((d j : ℤ) * B j i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer matrix $B=(b_{ij})\\in M_n(\\mathbb Z)$ with skew-symmetrizer $D=\\operatorname{diag}(d_1,\\ldots,d_n)$, define the real symmetric matrix $S(B)$ by\n\n$$\nS(B)_{ij} =\n\\begin{cases}\n2 & \\text{if } i=j,\\\\\n\\operatorname{sgn}(b_{ij})\\sqrt{|b_{ij}b_{ji}|} & \\text{if } i<j,\\\\\n\\operatorname{sgn}(b_{ji})\\sqrt{|b_{ij}b_{ji}|} & \\text{if } i>j .\n\\end{cases}\n$$\n\nHere $\\operatorname{sgn}(0)=0$.",
+      "id": "real-symmetrization",
+      "lean_fragment": "noncomputable def huangMaSymmetrization {n : ℕ}\n    (B : Matrix (Fin n) (Fin n) ℤ) : Matrix (Fin n) (Fin n) ℝ :=\n  fun i j =>\n    if i = j then 2\n    else if i < j then (Int.sign (B i j) : ℝ) * Real.sqrt |((B i j : ℤ) : ℝ) * (B j i : ℝ)|\n    else (Int.sign (B j i) : ℝ) * Real.sqrt |((B i j : ℤ) : ℝ) * (B j i : ℝ)|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\operatorname{sgn}(0)=0$. Lemma 1.2 gives $\\det S(B)\\in\\mathbb Z$",
+      "id": "determinant-integrality",
+      "lean_fragment": "∃ k : ℤ, (huangMaSymmetrization B).det = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\delta(B)=\\det S(B)\\bmod 4\\in\\mathbb Z/4\\mathbb Z$.",
+      "id": "delta-modulo-four",
+      "lean_fragment": "((k : ZMod 4) = r₁ ∨ (k : ZMod 4) = r₂)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there exist residues $r_1,r_2\\in\\mathbb Z/4\\mathbb Z$, chosen for the fixed $n$ and $D$, such that every such $B$ satisfies $\\delta(B)\\in\\{r_1,r_2\\}$.",
+      "id": "uniform-two-residue-bound",
+      "lean_fragment": "∃ r₁ r₂ : ZMod 4, ∀ B : Matrix (Fin n) (Fin n) ℤ,\n      (∀ i j, (d i : ℤ) * B i j = -((d j : ℤ) * B j i)) →\n      ∃ k : ℤ, (huangMaSymmetrization B).det = k ∧ ((k : ZMod 4) = r₁ ∨ (k : ZMod 4) = r₂)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-86fb9fd44ae728e09f14a3c4f21377dc1e03afc4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target selects two residue classes once per size and weight tuple and gives the integer determinant witness together with its residue for each admissible matrix.",
+      "credit": "Min Huang and Qiling Ma posed the conjecture and established determinant integrality in Lemma 1.2. They credit Roger Casals for the skew-symmetric case and record the extension to odd size. The TrureTuring team supplies the fixed general Lean result.",
+      "motivation": "For a fixed positive diagonal skew-symmetrizer, the determinant modulo four is a way to distinguish matrices in the mutation setting. The conjecture bounds the number of values it attains across that entire family.",
+      "statement": "Fix a positive integer $n$ and positive integers $d_1,\\ldots,d_n$. For each integer matrix $B=(b_{ij})\\in M_n(\\mathbb Z)$ with skew-symmetrizer $D=\\operatorname{diag}(d_1,\\ldots,d_n)$, define the real symmetric matrix $S(B)$ by\n\n$$\nS(B)_{ij} =\n\\begin{cases}\n2 & \\text{if } i=j,\\\\\n\\operatorname{sgn}(b_{ij})\\sqrt{|b_{ij}b_{ji}|} & \\text{if } i<j,\\\\\n\\operatorname{sgn}(b_{ji})\\sqrt{|b_{ij}b_{ji}|} & \\text{if } i>j .\n\\end{cases}\n$$\n\nHere $\\operatorname{sgn}(0)=0$. Lemma 1.2 gives $\\det S(B)\\in\\mathbb Z$, so write $\\delta(B)=\\det S(B)\\bmod 4\\in\\mathbb Z/4\\mathbb Z$.\n\nProve that there exist residues $r_1,r_2\\in\\mathbb Z/4\\mathbb Z$, chosen for the fixed $n$ and $D$, such that every such $B$ satisfies $\\delta(B)\\in\\{r_1,r_2\\}$.",
+      "title": "Huang–Ma’s Remark 2.7 conjecture on the binary δ-invariant"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个矩阵阶数和权重组统一选取两个余数，再对每个满足斜对称化条件的矩阵给出整数行列式见证及其余数归属。",
+      "credit": "Min Huang 和 Qiling Ma 提出完整猜想，并在引理 1.2 给出行列式整性。他们将斜对称情形归功于 Roger Casals，并记载奇数阶推广。固定版本的完整 Lean 定理由 TrureTuring 团队提供。",
+      "motivation": "固定正整数斜对称化权重后，对称化矩阵的行列式模四可用于区分矩阵。猜想限制这一整族矩阵可能取得的余数个数。",
+      "statement": "固定正整数 $n$ 和正整数 $d_1,\\ldots,d_n$。对每个以 $D=\\operatorname{diag}(d_1,\\ldots,d_n)$ 为斜对称化矩阵的整数矩阵 $B=(b_{ij})\\in M_n(\\mathbb Z)$，定义实对称矩阵 $S(B)$ 如下。\n\n$$\nS(B)_{ij} =\n\\begin{cases}\n2 & i=j,\\\\\n\\operatorname{sgn}(b_{ij})\\sqrt{|b_{ij}b_{ji}|} & i<j,\\\\\n\\operatorname{sgn}(b_{ji})\\sqrt{|b_{ij}b_{ji}|} & i>j .\n\\end{cases}\n$$\n\n这里 $\\operatorname{sgn}(0)=0$。由引理 1.2，$\\det S(B)\\in\\mathbb Z$，所以可记 $\\delta(B)=\\det S(B)\\bmod 4\\in\\mathbb Z/4\\mathbb Z$。\n\n证明对固定的 $n$ 和 $D$，存在余数 $r_1,r_2\\in\\mathbb Z/4\\mathbb Z$，使得每个这样的 $B$ 都满足 $\\delta(B)\\in\\{r_1,r_2\\}$。",
+      "title": "Huang–Ma 注记 2.7 猜想：δ 不变量的二值性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052518-F5A9-HuangMaBinaryDeltaInvariant",
+  "review_scope": {
+    "boundary_cases": "The first admissible order is one. The diagonal of B is zero by the skew relation and the diagonal of S(B) is two by definition. A zero product gives a zero off-diagonal entry, common factors in the weights are allowed, and the residues may coincide.",
+    "correspondence": {
+      "conclusion": "For each fixed size and weight tuple there exist two residue classes covering every admissible matrix. An integer witness for its determinant gives the residue in Lean.",
+      "correspondence": "Finite natural indices preserve their order under the shift to the paper’s indices. The diagonal and two ordered off-diagonal branches match the formula. The quantifier order places the pair before B, and the integer cast to ZMod 4 represents δ.",
+      "definitions": "Page 1 defines skew-symmetrizability by DB skew-symmetric. Page 2 defines the real symmetric matrix S(B) and the mod-four reduction of its determinant.",
+      "hypotheses": "The order and every integer weight are positive. The matrix has integer entries and the given weights obey the signed relation at every ordered index pair.",
+      "reviewer": "site-review-8MDQOz5MHY5iAAWbfDErcZ3rENyfcHlaC7JC-DuWPPw",
+      "scope": "The frozen proposition expresses the positive binary conjecture for S(B). The separate mutation-equivalence decision problem cited on page 1 has its own source location.",
+      "source_statement": "The last paragraph of Remark 2.7 on page 7 and the paragraph after Definition 1.3 on page 2 state the same binary conjecture for fixed size and weights. The latter specifies positive size."
+    },
+    "dependencies": "The source correspondence uses the skew-symmetrizer definition on page 1, the symmetrization and Lemma 1.2 on page 2, and Definition 1.3 for the reduction. The frozen Lean target imports Mathlib. The proof draft cites the separately pinned TrureTuring declaration.",
+    "domains": "Order n is a positive natural number, d is a positive natural vector on Fin n, B is an integer matrix and S(B) is a real matrix on those indices. The determinant witness is an integer and the two residues are elements of ZMod 4.",
+    "nonvacuity": "For every positive order and weight vector the zero integer matrix is admissible. Its symmetrization is twice the identity and its determinant is 2ⁿ.",
+    "preparer": "site-publication-86fb9fd44ae728e09f14a3c4f21377dc1e03afc4",
+    "reviewer": "site-review-8MDQOz5MHY5iAAWbfDErcZ3rENyfcHlaC7JC-DuWPPw",
+    "source_sha256": "9eabca6127484f1052d31d23f1e1ae9dcf76ec7401faf2d154d158a69476aa8c",
+    "target_digest": "bc9a0e1d7cdde13d35fc809a3aae6796e486f6075c094522446b859e40cddc0e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Min Huang",
+      "Qiling Ma"
+    ],
+    "locator": "Remark 2.7, p. 7, final paragraph. The equivalent statement after Definition 1.3 on p. 2 specifies that n is positive. The symmetrization and Lemma 1.2 are also on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Min Huang and Qiling Ma posed the fixed-skew-symmetrizer conjecture in Remark 2.7 and recorded determinant integrality in Lemma 1.2. Remark 2.7 credits Roger Casals for the skew-symmetric case and records the odd-size extension. The TrureTuring team’s fixed Lean declaration proves the full two-residue bound for every positive skew-symmetrizer and also supplies the integer determinant witness.",
+    "revision": "86fb9fd44ae728e09f14a3c4f21377dc1e03afc4",
+    "sha256": "9eabca6127484f1052d31d23f1e1ae9dcf76ec7401faf2d154d158a69476aa8c"
+  },
+  "source_digest": "9eabca6127484f1052d31d23f1e1ae9dcf76ec7401faf2d154d158a69476aa8c",
+  "sources": {
+    "README.md": {
+      "sha256": "9eabca6127484f1052d31d23f1e1ae9dcf76ec7401faf2d154d158a69476aa8c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def huangMaSymmetrization {n : ℕ}\n    (B : Matrix (Fin n) (Fin n) ℤ) : Matrix (Fin n) (Fin n) ℝ :=\n  fun i j =>\n    if i = j then 2\n    else if i < j then (Int.sign (B i j) : ℝ) * Real.sqrt |((B i j : ℤ) : ℝ) * (B j i : ℝ)|\n    else (Int.sign (B j i) : ℝ) * Real.sqrt |((B i j : ℤ) : ℝ) * (B j i : ℝ)|\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (d : Fin n → ℕ), 0 < n → (∀ i, 0 < d i) →\n    ∃ r₁ r₂ : ZMod 4, ∀ B : Matrix (Fin n) (Fin n) ℤ,\n      (∀ i j, (d i : ℤ) * B i j = -((d j : ℤ) * B j i)) →\n      ∃ k : ℤ, (huangMaSymmetrization B).det = k ∧ ((k : ZMod 4) = r₁ ∨ (k : ZMod 4) = r₂)\n",
+    "state": "preparing",
+    "target_digest": "bc9a0e1d7cdde13d35fc809a3aae6796e486f6075c094522446b859e40cddc0e"
+  },
+  "target_id": "proposition"
+}
